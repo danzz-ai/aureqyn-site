@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="AUREQYN is the Pons signal observatory for Robinhood Chain (4663): live Pons launches, market pulse, volume heatmap, token intel with price charts and a transparent research score, compare/simulator/watchlist/alert tools. $AUREQYN is live on Pons. Official CA: 0x74c8e92d0d4aede647bd80c2b4d602465e64d41b." />
+<meta name="description" content="AUREQYN is the Pons signal observatory for Robinhood Chain (4663): live Pons launches, market pulse, volume heatmap, token intel with price charts and a transparent research score, compare/simulator/watchlist/alert tools. $AUREQYN is live on Pons." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0716'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%238b7cff' stroke-width='3' stroke-dasharray='96 36' stroke-linecap='round' transform='rotate(-38 32 32)'/%3E%3Cpath d='M20 44 L32 20 L44 44' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24.8 34.5 L39.2 34.5' fill='none' stroke='%235eead4' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='15' r='3.4' fill='%23f5c86b'/%3E%3C/svg%3E" />
 <title>AUREQYN — Pons Signal Observatory · Robinhood Chain</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -146,12 +146,6 @@ nav.main a:hover{color:var(--ink); background:rgba(139,124,255,.12)}
 .soon-pill .dot{width:8px; height:8px; border-radius:50%; background:var(--gold); animation:pulse 2s infinite}
 .soon-pill.live{border-color:rgba(94,234,212,.55); background:rgba(94,234,212,.10); color:var(--mint)}
 .soon-pill.live .dot{background:var(--up)}
-.ca-bar{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 16px; padding:10px 10px 10px 16px; border:1px solid rgba(94,234,212,.35); background:rgba(94,234,212,.07); border-radius:16px; max-width:560px}
-.ca-bar .ca-k{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.18em; color:var(--mint)}
-.ca-bar code{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--ink); word-break:break-all; flex:1 1 220px; min-width:0}
-.ca-bar .btn{flex:none}
-.banner .ca-bar{margin:20px auto 0; text-align:left}
-@media (max-width:760px){.ca-bar{padding:12px 14px}.ca-bar .btn{width:100%; justify-content:center}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .hero h1{font-size:clamp(40px,6.4vw,68px); font-weight:800; letter-spacing:-.015em; margin:20px 0 16px}
 .hero h1 .lens{
@@ -657,7 +651,7 @@ input[type=range]{width:100%;accent-color:var(--vio);min-height:40px}
     <a class="soc-link" href="https://x.com/useaureqyn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg>X · @useaureqyn ↗</a>
   </nav>
   <button class="btn" id="walletBtnM" type="button" style="margin-top:16px;justify-content:center"><span id="walletLabelM">Connect wallet</span></button>
-  <div class="d-foot">$AUREQYN is live on Pons.<br>Official CA: 0x74c8e92d0d4aede647bd80c2b4d602465e64d41b<br>Only trust this CA — beware copycats.</div>
+  <div class="d-foot">$AUREQYN is live on Pons.<br>Only trust the CA posted by @useaureqyn — beware copycats.</div>
 </aside>
 
 <div class="ticker" aria-label="Live Pons ticker"><div class="ticker-track" id="tickerTrack"></div></div>
@@ -675,8 +669,7 @@ input[type=range]{width:100%;accent-color:var(--vio);min-height:40px}
           <a class="btn mint" href="#intel">Check a token</a>
           <a class="btn" href="#pulse">Market pulse</a>
         </div>
-        <div class="ca-bar"><span class="ca-k">OFFICIAL CA</span><code>0x74c8e92d0d4aede647bd80c2b4d602465e64d41b</code><button class="btn mint small" type="button" data-copy-ca="0x74c8e92d0d4aede647bd80c2b4d602465e64d41b">Copy CA</button></div>
-        <p class="hero-note"><b>Anti-fake notice:</b> $AUREQYN is live on Pons. Only trust the CA above, posted by @useaureqyn and shown here — any other AUREQYN contract is a copycat.</p>
+        <p class="hero-note"><b>Anti-fake notice:</b> $AUREQYN is live on Pons. Only trust the CA posted by @useaureqyn — any other AUREQYN contract is a copycat.</p>
       </div>
 
       <div class="panel observatory" aria-label="Live observatory panel">
@@ -988,8 +981,7 @@ input[type=range]{width:100%;accent-color:var(--vio);min-height:40px}
       <div class="banner">
         <svg aria-hidden="true"><use href="#aq-logo"/></svg>
         <h2>$AUREQYN is live on Pons</h2>
-        <p>Every launch leaves a signal. Aureqyn reads it. <b>Only trust the official CA below</b>, posted by @useaureqyn and shown on aureqyn.app — every other “AUREQYN” contract is a copycat. Do not buy it.</p>
-        <div class="ca-bar"><span class="ca-k">OFFICIAL CA</span><code>0x74c8e92d0d4aede647bd80c2b4d602465e64d41b</code><button class="btn mint small" type="button" data-copy-ca="0x74c8e92d0d4aede647bd80c2b4d602465e64d41b">Copy CA</button></div>
+        <p>Every launch leaves a signal. Aureqyn reads it. <b>Only trust the official CA posted by @useaureqyn</b> — every other “AUREQYN” contract is a copycat. Do not buy it.</p>
       </div>
     </div>
   </section>
@@ -1021,8 +1013,8 @@ input[type=range]{width:100%;accent-color:var(--vio);min-height:40px}
           <div class="a">No — it is a <b>labelled estimate</b> based on repeat-buyer concentration and early trade patterns. It can flag pressure worth investigating, but it is not on-chain proof of bundling or sniping.</div>
         </details>
         <details>
-          <summary>Has $AUREQYN launched? What is the CA?</summary>
-          <div class="a"><b>Yes — $AUREQYN is live on Pons.</b> The official contract address is <b class="mono" style="word-break:break-all">0x74c8e92d0d4aede647bd80c2b4d602465e64d41b</b>. Only trust the CA posted by @useaureqyn and shown on this page; any other AUREQYN address is a copycat — do not buy it.</div>
+          <summary>Has $AUREQYN launched?</summary>
+          <div class="a"><b>Yes — $AUREQYN is live on Pons.</b> Only trust the CA posted by @useaureqyn; any other AUREQYN address is a copycat — do not buy it.</div>
         </details>
         <details>
           <summary>Why connect a wallet?</summary>
@@ -1067,7 +1059,7 @@ input[type=range]{width:100%;accent-color:var(--vio);min-height:40px}
       </nav>
     </div>
     <div class="foot-legal">
-      AUREQYN © 2026 · PONS SIGNAL OBSERVATORY FOR ROBINHOOD CHAIN (4663) · $AUREQYN LIVE ON PONS · OFFICIAL CA: 0x74c8e92d0d4aede647bd80c2b4d602465e64d41b.<br/>
+      AUREQYN © 2026 · PONS SIGNAL OBSERVATORY FOR ROBINHOOD CHAIN (4663) · $AUREQYN LIVE ON PONS.<br/>
       LIVE MARKET DATA VIA GECKOTERMINAL + DEXSCREENER PUBLIC APIS; FIGURES MAY LAG AND ARE NOT FINANCIAL ADVICE. RESEARCH SCORES READ MARKET DATA ONLY AND GUARANTEE NOTHING. CRYPTO IS RISKY — NEVER TRADE MORE THAN YOU CAN LOSE.
     </div>
   </div>
@@ -1171,12 +1163,6 @@ function copyText(text,okMsg){
     document.body.removeChild(ta);
   }
 }
-
-$$("[data-copy-ca]").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    copyText(btn.getAttribute("data-copy-ca"),"Official $AUREQYN CA copied.");
-  });
-});
 
 /* ---------- drawer ---------- */
 var drawer=$("#drawer"), scrim=$("#scrim"), burger=$("#burger");
@@ -1322,7 +1308,7 @@ function renderTicker(){
   var status=state.online===true?"<b>LIVE</b> · PONS / ROBINHOOD CHAIN 4663":
     (state.everLoaded?"<b>STALE</b> · PONS DATA UNAVAILABLE — SHOWING LAST SNAPSHOT":
      (state.online===false?"<b>OFFLINE</b> · PONS DATA UNAVAILABLE":"<b>CONNECTING</b> · PONS / ROBINHOOD CHAIN 4663"));
-  var items=["<b>$AUREQYN</b> <span class='soon'>LIVE ON PONS · CA 0x74c8…d41b</span>",status];
+  var items=["<b>$AUREQYN</b> <span class='soon'>LIVE ON PONS</span>",status];
   top.forEach(function(p){
     var arrow=(p.ch24!=null&&p.ch24<0)?"▼":"▲";
     items.push("<b>$"+esc(p.symbol)+"</b> <span class='"+pctCls(p.ch24)+"'>"+arrow+" "+esc(fmtPct(p.ch24))+"</span> VOL <b>"+esc(fmtUsd(p.vol24))+"</b>");
