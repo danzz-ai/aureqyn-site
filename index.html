@@ -20,6 +20,7 @@
   --r:18px; --max:1180px;
 }
 *{box-sizing:border-box}
+img{max-width:100%}
 html{scroll-behavior:smooth}
 body{
   margin:0; background:var(--bg); color:var(--ink);
@@ -89,6 +90,16 @@ nav.main a{
   padding:10px 13px; border-radius:10px; min-height:40px; display:inline-flex; align-items:center;
 }
 nav.main a:hover{color:var(--ink); background:rgba(139,124,255,.12)}
+.socials{display:flex; gap:8px; margin-left:6px}
+.soc-btn{
+  width:40px; height:40px; border-radius:50%; flex:none;
+  border:1px solid var(--line2); background:rgba(139,124,255,.10); color:var(--mut);
+  display:inline-flex; align-items:center; justify-content:center; text-decoration:none;
+  transition:color .15s,background .15s,border-color .15s;
+}
+.soc-btn svg{width:18px; height:18px; fill:currentColor}
+.soc-btn:hover{color:var(--mint); background:rgba(94,234,212,.12); border-color:rgba(94,234,212,.5)}
+@media (max-width:1120px){.socials{display:none}}
 #walletBtn{margin-left:6px; white-space:nowrap}
 #walletBtn.connected{border-color:rgba(94,234,212,.55); color:var(--mint); background:rgba(94,234,212,.10)}
 #burger{
@@ -219,7 +230,10 @@ nav.main a:hover{color:var(--ink); background:rgba(139,124,255,.12)}
 .row:hover{background:rgba(139,124,255,.07)}
 .row .rank{font-family:"IBM Plex Mono",monospace; color:var(--dim); font-size:13px}
 .row .tok{display:flex; align-items:center; gap:12px; min-width:0}
-.row .tok img,.row .tok .ava{width:42px; height:42px; border-radius:50%; object-fit:cover; flex:none; border:1px solid var(--line2)}
+.row .tok>img,.row .tok>.ava{width:42px; height:42px; max-width:42px; max-height:42px; border-radius:50%; object-fit:cover; flex:0 0 42px; border:1px solid var(--line2)}
+.tok-main{min-width:0; flex:1 1 auto}
+.sym-line{display:flex; align-items:center; gap:8px; min-width:0; flex-wrap:wrap}
+.sym-line .score-pill,.sym-line .new-tag{margin-left:0; flex:none}
 .ava{display:inline-flex; align-items:center; justify-content:center; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; color:#fff; font-size:15px}
 .row .sym{font-weight:800; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .row .nm{color:var(--dim); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:210px}
@@ -313,7 +327,12 @@ nav.main a:hover{color:var(--ink); background:rgba(139,124,255,.12)}
 .lb-row:hover{background:rgba(139,124,255,.07)}
 .lb-rank{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:22px; color:var(--dim)}
 .lb-row.top1 .lb-rank{color:var(--gold)} .lb-row.top2 .lb-rank{color:#d8dcf5} .lb-row.top3 .lb-rank{color:#e8a06b}
-.lb-bar{height:10px; border-radius:99px; background:rgba(139,124,255,.13); overflow:hidden}
+.lb-row .lb-tok{min-width:0; overflow:hidden}
+.lb-row .lb-tok>img,.lb-row .lb-tok>.ava{width:42px; height:42px; max-width:42px; max-height:42px; border-radius:50%; object-fit:cover; flex:0 0 42px; border:1px solid var(--line2)}
+.lb-tok .sym{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lb-tok .nm{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lb-bar-wrap{display:block; min-width:0}
+.lb-bar{display:block; height:10px; border-radius:99px; background:rgba(139,124,255,.13); overflow:hidden}
 .lb-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--vio),var(--mint))}
 .lb-vol{font-family:"IBM Plex Mono",monospace; text-align:right}
 .lb-vol small{display:block; color:var(--dim); font-size:10.5px; letter-spacing:.12em}
@@ -362,6 +381,11 @@ footer{margin-top:72px; border-top:1px solid var(--line); padding:38px 0 30px; b
 .foot-links{display:flex; flex-wrap:wrap; gap:6px 20px}
 .foot-links a{color:var(--mut); text-decoration:none; font-weight:600; font-size:14.5px; padding:8px 2px; min-height:38px; display:inline-flex; align-items:center}
 .foot-links a:hover{color:var(--ink)}
+.foot-links a.soc-link{gap:7px; color:var(--vio2); font-weight:700}
+.foot-links a.soc-link svg{width:16px; height:16px; fill:currentColor; flex:none}
+.foot-links a.soc-link:hover{color:var(--mint)}
+#drawer nav a.soc-link{display:flex; align-items:center; gap:11px}
+#drawer nav a.soc-link svg{width:19px; height:19px; fill:currentColor; flex:none; color:var(--mint)}
 .foot-legal{margin-top:26px; color:var(--dim); font-size:12.5px; line-height:1.7; border-top:1px dashed var(--line); padding-top:18px}
 #toast{
   position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -501,6 +525,41 @@ input[type=range]{width:100%;accent-color:var(--vio);min-height:40px}
   .banner{padding:28px 20px}
   .chip.c1{top:26%}
 }
+
+@media (max-width:760px){
+  /* feed: token line gets the full width; stats and actions get their own rows */
+  .feed-meta{gap:8px}
+  .feed-meta #feedStatus,.feed-meta #refreshMeta{flex:1 1 100%}
+  .feed-meta .btn{flex:1 1 0; justify-content:center; white-space:nowrap}
+  .row{
+    grid-template-columns:24px minmax(0,1fr);
+    grid-template-areas:"rank tok" "rank stats" "rank acts";
+    gap:12px 10px; padding:15px 14px; align-items:start;
+  }
+  .row .rank{padding-top:11px; text-align:center}
+  .row .tok{gap:10px}
+  .row .tok>img,.row .tok>.ava{width:40px; height:40px; max-width:40px; max-height:40px; flex-basis:40px}
+  .row .sym{font-size:15.5px; min-width:0}
+  .row .nm{max-width:none; font-size:12px}
+  .row .stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 10px}
+  .row .cell{font-size:12.5px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .row .acts{display:grid; grid-template-columns:44px 1fr 1fr; gap:8px}
+  .row .acts .icon-btn{width:100%; min-height:44px; white-space:nowrap}
+  /* leaderboard: small round logo, name truncates, volume stays clear */
+  .lb-row{
+    grid-template-columns:30px minmax(0,1fr) auto;
+    grid-template-areas:"rank tok vol" "rank bar ch";
+    gap:10px; padding:14px; align-items:center;
+  }
+  .lb-rank{font-size:19px; text-align:center}
+  .lb-row .lb-tok{gap:10px !important}
+  .lb-row .lb-tok>img,.lb-row .lb-tok>.ava{width:38px; height:38px; max-width:38px; max-height:38px; flex-basis:38px}
+  .lb-tok .sym{font-size:15.5px}
+  .lb-tok .nm{font-size:12px !important}
+  .lb-vol{font-size:13.5px; white-space:nowrap}
+  .lb-ch{font-size:13px; white-space:nowrap}
+  .lb-bar-wrap{align-self:center}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .ticker-track,.spin-slow,.spin-rev,.soon-pill .dot,.live-badge .dot,.skel div{animation:none}
@@ -561,6 +620,10 @@ input[type=range]{width:100%;accent-color:var(--vio);min-height:40px}
       <a href="#leaderboard">Leaderboard</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <div class="socials">
+      <a class="soc-btn" href="https://github.com/aureqyn" target="_blank" rel="noopener" aria-label="AUREQYN on GitHub" title="GitHub · @aureqyn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41 1.1.8 2.23 0 1.61-.01 2.9-.01 3.3 0 .32 .22 .7 .8 .55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+      <a class="soc-btn" href="https://x.com/aureqyn" target="_blank" rel="noopener" aria-label="AUREQYN on X" title="X · @aureqyn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></a>
+    </div>
     <button class="btn small" id="walletBtn" type="button"><span id="walletLabel">Connect wallet</span></button>
     <button id="burger" type="button" aria-label="Open menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
@@ -582,6 +645,8 @@ input[type=range]{width:100%;accent-color:var(--vio);min-height:40px}
     <a href="#leaderboard">Leaderboard</a>
     <a href="#how">How it works</a>
     <a href="#faq">FAQ</a>
+    <a class="soc-link" href="https://github.com/aureqyn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41 1.1.8 2.23 0 1.61-.01 2.9-.01 3.3 0 .32 .22 .7 .8 .55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub · @aureqyn ↗</a>
+    <a class="soc-link" href="https://x.com/aureqyn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg>X · @aureqyn ↗</a>
   </nav>
   <button class="btn" id="walletBtnM" type="button" style="margin-top:16px;justify-content:center"><span id="walletLabelM">Connect wallet</span></button>
   <div class="d-foot">$AUREQYN coming soon on Pons.<br>No contract address published yet — beware copycats.</div>
@@ -985,6 +1050,8 @@ input[type=range]{width:100%;accent-color:var(--vio);min-height:40px}
         <a href="#leaderboard">Leaderboard</a>
         <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
+        <a class="soc-link" href="https://github.com/aureqyn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41 1.1.8 2.23 0 1.61-.01 2.9-.01 3.3 0 .32 .22 .7 .8 .55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub ↗</a>
+        <a class="soc-link" href="https://x.com/aureqyn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg>X · @aureqyn ↗</a>
         <a href="https://www.geckoterminal.com/robinhood/pools" target="_blank" rel="noopener">GeckoTerminal ↗</a>
         <a href="https://dexscreener.com/robinhood" target="_blank" rel="noopener">DexScreener ↗</a>
       </nav>
@@ -1354,7 +1421,7 @@ function renderFeed(){
     var isFresh=p.createdAt&&(now-p.createdAt)<3600e3;
     html+="<div class='row' data-token='"+esc(p.token)+"' role='button' tabindex='0' aria-label='Analyze $"+esc(p.symbol)+"'>"+
       "<span class='rank'>"+(i+1)+"</span>"+
-      "<span class='tok'>"+avaHtml(p)+"<span style='min-width:0'><span class='sym'>$"+esc(p.symbol)+"</span>"+scorePill(p)+(p.isNew?"<span class='new-tag'>NEW IN FEED</span>":"")+
+      "<span class='tok'>"+avaHtml(p)+"<span class='tok-main'><span class='sym-line'><span class='sym'>$"+esc(p.symbol)+"</span>"+scorePill(p)+(p.isNew?"<span class='new-tag'>NEW IN FEED</span>":"")+"</span>"+
       "<span class='nm' style='display:block'>"+esc(p.name)+" · "+esc(p.dexName)+"</span></span></span>"+
       "<span class='stats'>"+
       "<span class='cell age'><small>Age</small>"+esc(ageStr(p.createdAt))+(isFresh?"<span class='fresh-tag'>FRESH</span>":"")+"</span>"+
@@ -1406,7 +1473,7 @@ function renderLeaderboard(){
     html+="<div class='lb-row"+(i<3?" top"+(i+1):"")+"' data-token='"+esc(p.token)+"' role='button' tabindex='0' aria-label='Analyze $"+esc(p.symbol)+"'>"+
       "<span class='lb-rank'>"+(i+1)+"</span>"+
       "<span class='tok lb-tok' style='display:flex;align-items:center;gap:12px;min-width:0'>"+avaHtml(p)+
-      "<span style='min-width:0'><span class='sym' style='font-weight:800'>$"+esc(p.symbol)+"</span>"+
+      "<span class='tok-main'><span class='sym' style='font-weight:800'>$"+esc(p.symbol)+"</span>"+
       "<span class='nm' style='display:block;color:var(--dim);font-size:12.5px'>"+esc(p.name)+" · MC "+esc(fmtUsd(p.mc!=null?p.mc:p.fdv))+"</span></span></span>"+
       "<span class='lb-bar-wrap'><span class='lb-bar'><i style='width:"+pct+"%'></i></span></span>"+
       "<span class='lb-vol'>"+esc(fmtUsd(p.vol24))+"<small>24H VOLUME</small></span>"+
