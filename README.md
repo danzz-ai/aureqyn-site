@@ -1,8 +1,8 @@
-# ✨ AUREQYN — Pons Signal Observatory
+# ✨ AUREQYN — Clanker Signal Observatory
 
 ### Every launch leaves a signal. Aureqyn reads it.
 
-**Aureqyn is the signal observatory for Pons on Robinhood Chain (4663).**
+**Aureqyn is the signal observatory for Clanker on Base (8453).**
 Fresh launches the minute they land, the pools actually pulling volume, and a
 transparent research score for any contract you paste — before you ape, not after.
 
@@ -12,7 +12,7 @@ transparent research score for any contract you paste — before you ape, not af
 
 ## 🔭 Features
 
-### Live Pons feed
+### Live Clanker feed
 - Fresh launches, top volume, gainers, most liquid, most traded and watchlist tabs
 - Safer / Fresh / Green filters, search, score pills and NEW IN FEED badges
 - Real token images, one-tap copy CA, chart links and CSV export
@@ -20,7 +20,7 @@ transparent research score for any contract you paste — before you ape, not af
 
 ### Market Pulse
 - Live 0–100 launchpad score with a transparent formula
-- Buy/sell pressure and volume breakdown by Pons version
+- Buy/sell pressure and volume breakdown by pool
 - Volume heatmap and fastest movers (5m / 1h)
 
 ### Token Intel
@@ -36,18 +36,18 @@ transparent research score for any contract you paste — before you ape, not af
 - Session watchlist and price alerts checked on every refresh
 
 ### Wallet
-- Connect wallet with automatic switch to Robinhood Chain (4663)
+- Connect wallet with automatic switch to Base (8453)
 
 ## 🛰️ Data sources
 
-Pools are streamed from **GeckoTerminal** (Robinhood Chain trending + new pools)
-and enriched by **DexScreener**, filtered strictly to Pons pools
-(`pons-dot-family`, `pons-v2`, `pons-v2-dex`, `pons-v3`). If a feed is
-unavailable, Aureqyn says so honestly instead of showing stale numbers.
+Trending pools and the newest launches come from the **Clanker API** on Base
+(via the same-origin `/api/feed` proxy, since Clanker has no CORS), enriched
+by **GeckoTerminal** (network: base) and **DexScreener** market data. If a
+feed is unavailable, Aureqyn says so honestly instead of showing stale numbers.
 
 ## 🪙 $AUREQYN
 
-**$AUREQYN is coming soon on Pons.**
+**$AUREQYN has no official contract address yet.**
 
 > ⚠️ **Anti-fake notice:** $AUREQYN has not launched. There is no official
 > contract address anywhere yet — any CA claiming to be AUREQYN today is a
@@ -56,7 +56,10 @@ unavailable, Aureqyn says so honestly instead of showing stale numbers.
 
 ## 🚀 Run it
 
-The site is a single self-contained `index.html` — no build step.
+The site is a single self-contained `index.html` plus two read-only
+serverless proxies (`api/feed.js`, `api/token.js`) for the Clanker API —
+no build step. Deploy on Vercel so `/api/*` runs; opening the file directly
+still works, with the live feed honestly unavailable if Clanker blocks CORS.
 
 ```bash
 # open it directly, or serve the folder:
@@ -65,4 +68,4 @@ npx serve .
 
 ---
 
-*Research before you ape. Aureqyn is watching Pons so you don't trade blind.*
+*Research before you ape. Aureqyn is watching Clanker so you don't trade blind.*
